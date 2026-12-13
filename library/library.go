@@ -6,3 +6,13 @@ type Book struct {
 	Author     string
 	IsBorrowed bool
 }
+
+type Library struct {
+	Books map[string]Book
+}
+
+func NewLibrary() *Library {
+	return &Library{
+		Books: make(map[string]Book),
+	}
+}
