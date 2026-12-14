@@ -1,1 +1,46 @@
 package main
+
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strconv"
+
+	"github.com/aiymissabayeva/assignment1/library"
+)
+
+func main() {
+	scanner := bufio.NewScanner(os.Stdin)
+	lib := library.NewLibrary()
+	for {
+		fmt.Println("===Main Menu===")
+		fmt.Println("1. Library")
+		fmt.Println("2. Shapes")
+		fmt.Println("3. Company")
+		fmt.Println("4. Bank")
+		fmt.Println("0. Exit")
+		fmt.Print("Enter your choice: ")
+		if !scanner.Scan() {
+			return
+		}
+		choice, err := strconv.Atoi(scanner.Text())
+		if err != nil {
+			fmt.Println("Invalid input")
+			continue
+		}
+		switch choice {
+		case 1:
+			library.RunMenu(scanner, lib)
+		case 2:
+			fmt.Println("Coming soon!")
+		case 3:
+			fmt.Println("Coming soon!")
+		case 4:
+			fmt.Println("Coming soon!")
+		case 0:
+			return
+		default:
+			fmt.Println("Invalid choice")
+		}
+	}
+}
