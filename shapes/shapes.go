@@ -1,6 +1,9 @@
 package shapes
 
-import "math"
+import (
+	"fmt"
+	"math"
+)
 
 type Shape interface {
 	Area() float64
@@ -61,4 +64,16 @@ func (t Triangle) Area() float64 {
 	s := (t.SideA + t.SideB + t.SideC) / 2
 	result := s * (s - t.SideA) * (s - t.SideB) * (s - t.SideC)
 	return math.Sqrt(result)
+}
+
+func Run() {
+	shapes := []Shape{
+		Rectangle{4, 3},
+		Circle{1},
+		Square{2},
+		Triangle{3, 4, 5},
+	}
+	for _, shape := range shapes {
+		fmt.Printf("Type: %T, Area: %.2f, Perimeter: %.2f\n", shape, shape.Area(), shape.Perimeter())
+	}
 }
