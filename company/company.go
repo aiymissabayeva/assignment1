@@ -38,3 +38,18 @@ func NewCompany() *Company {
 		make(map[uint64]Employee),
 	}
 }
+
+func (c *Company) AddEmployee(id uint64, e Employee) error {
+	_, exists := c.Employees[id]
+	if exists {
+		return fmt.Errorf("Employee with id %d already exists", id)
+	}
+	c.Employees[id] = e
+	return nil
+}
+
+func (c *Company) ListEmployees() {
+	for _, e := range c.Employees {
+		fmt.Println(e.GetDetails())
+	}
+}
