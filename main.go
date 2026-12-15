@@ -7,6 +7,7 @@ import (
 	"strconv"
 
 	"github.com/aiymissabayeva/assignment1/library"
+	"github.com/aiymissabayeva/assignment1/shapes"
 )
 
 func main() {
@@ -30,9 +31,10 @@ func main() {
 		}
 		switch choice {
 		case 1:
+
 			library.RunMenu(scanner, lib)
 		case 2:
-			fmt.Println("Coming soon!")
+			shapes.Run()
 		case 3:
 			fmt.Println("Coming soon!")
 		case 4:
