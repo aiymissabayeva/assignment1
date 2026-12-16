@@ -53,3 +53,20 @@ func (c *Company) ListEmployees() {
 		fmt.Println(e.GetDetails())
 	}
 }
+
+func Run() {
+	c := NewCompany()
+	employees := []Employee{
+		FullTimeEmployee{1, "Anna", 200000},
+		PartTimeEmployee{2, "John", 1500, 176},
+	}
+	err := c.AddEmployee(1, employees[0])
+	if err != nil {
+		fmt.Printf("Error adding employee: %s\n", err)
+	}
+	err = c.AddEmployee(2, employees[1])
+	if err != nil {
+		fmt.Printf("Error adding employee: %s\n", err)
+	}
+	c.ListEmployees()
+}

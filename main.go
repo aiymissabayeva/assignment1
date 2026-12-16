@@ -6,6 +6,7 @@ import (
 	"os"
 	"strconv"
 
+	"github.com/aiymissabayeva/assignment1/company"
 	"github.com/aiymissabayeva/assignment1/library"
 	"github.com/aiymissabayeva/assignment1/shapes"
 )
@@ -36,7 +37,7 @@ func main() {
 		case 2:
 			shapes.Run()
 		case 3:
-			fmt.Println("Coming soon!")
+			company.Run()
 		case 4:
 			fmt.Println("Coming soon!")
 		case 0:
