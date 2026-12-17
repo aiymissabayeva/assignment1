@@ -6,6 +6,7 @@ import (
 	"os"
 	"strconv"
 
+	"github.com/aiymissabayeva/assignment1/bank"
 	"github.com/aiymissabayeva/assignment1/company"
 	"github.com/aiymissabayeva/assignment1/library"
 	"github.com/aiymissabayeva/assignment1/shapes"
@@ -14,6 +15,11 @@ import (
 func main() {
 	scanner := bufio.NewScanner(os.Stdin)
 	lib := library.NewLibrary()
+	account := &bank.BankAccount{
+		AccountNumber: "A001",
+		HolderName:    "Aiym",
+		Balance:       15000,
+	}
 	for {
 		fmt.Println("===Main Menu===")
 		fmt.Println("1. Library")
@@ -39,7 +45,7 @@ func main() {
 		case 3:
 			company.Run()
 		case 4:
-			fmt.Println("Coming soon!")
+			bank.RunMenu(scanner, account)
 		case 0:
 			return
 		default:

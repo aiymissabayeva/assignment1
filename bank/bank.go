@@ -2,6 +2,7 @@ package bank
 
 import (
 	"fmt"
+	"math"
 )
 
 type BankAccount struct {
@@ -12,7 +13,7 @@ type BankAccount struct {
 }
 
 func (b *BankAccount) Deposit(amount float64) error {
-	if amount <= 0 {
+	if amount <= 0 || math.IsNaN(amount) || math.IsInf(amount, 0) {
 		return fmt.Errorf("invalid amount")
 	}
 	b.Balance += amount
@@ -22,7 +23,7 @@ func (b *BankAccount) Deposit(amount float64) error {
 }
 
 func (b *BankAccount) Withdraw(amount float64) error {
-	if amount <= 0 {
+	if amount <= 0 || math.IsNaN(amount) || math.IsInf(amount, 0) {
 		return fmt.Errorf("invalid amount")
 	}
 	if amount > b.Balance {
