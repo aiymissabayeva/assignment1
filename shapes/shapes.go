@@ -15,12 +15,12 @@ type Rectangle struct {
 }
 
 func (r Rectangle) Area() float64 {
-	result := r.Width * r.Height
-	return result
+	area := r.Width * r.Height
+	return area
 }
 func (r Rectangle) Perimeter() float64 {
-	result := 2 * (r.Width + r.Height)
-	return result
+	perimeter := 2 * (r.Width + r.Height)
+	return perimeter
 }
 
 type Circle struct {
@@ -28,13 +28,13 @@ type Circle struct {
 }
 
 func (c Circle) Area() float64 {
-	result := math.Pi * math.Pow(c.Radius, 2)
-	return result
+	area := math.Pi * math.Pow(c.Radius, 2)
+	return area
 }
 
 func (c Circle) Perimeter() float64 {
-	result := 2 * math.Pi * c.Radius
-	return result
+	perimeter := 2 * math.Pi * c.Radius
+	return perimeter
 }
 
 type Square struct {
@@ -42,13 +42,13 @@ type Square struct {
 }
 
 func (s Square) Area() float64 {
-	result := math.Pow(s.Side, 2)
-	return result
+	area := math.Pow(s.Side, 2)
+	return area
 }
 
 func (s Square) Perimeter() float64 {
-	result := 4 * s.Side
-	return result
+	perimeter := 4 * s.Side
+	return perimeter
 }
 
 type Triangle struct {
@@ -56,14 +56,14 @@ type Triangle struct {
 }
 
 func (t Triangle) Perimeter() float64 {
-	result := t.SideA + t.SideB + t.SideC
-	return result
+	perimeter := t.SideA + t.SideB + t.SideC
+	return perimeter
 }
 
 func (t Triangle) Area() float64 {
-	s := (t.SideA + t.SideB + t.SideC) / 2
-	result := s * (s - t.SideA) * (s - t.SideB) * (s - t.SideC)
-	return math.Sqrt(result)
+	semiPerimeter := (t.SideA + t.SideB + t.SideC) / 2
+	areaSquared := semiPerimeter * (semiPerimeter - t.SideA) * (semiPerimeter - t.SideB) * (semiPerimeter - t.SideC)
+	return math.Sqrt(areaSquared)
 }
 
 func Run() {
